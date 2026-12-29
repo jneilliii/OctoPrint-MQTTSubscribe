@@ -102,7 +102,7 @@ class MQTTSubscribePlugin(octoprint.plugin.SettingsPlugin,
 
 	def _substitute(self, s, matches):
 		s = s.replace("{", "{{").replace("}", "}}")
-		regex_double_bracket = re.compile("{{([\d]*)}}", re.MULTILINE)
+		regex_double_bracket = re.compile(r"{{([\d]*)}}", re.MULTILINE)
 		s = regex_double_bracket.sub(r"{\1}", s)
 		return s.format(*matches)
 
