@@ -132,7 +132,7 @@ class MQTTSubscribePlugin(octoprint.plugin.SettingsPlugin,
 					else:
 						url = self._substitute("http://%s:%s/%s" % (address, port, t["rest"]), args)
 					if t["type"] == "post":
-						r = requests.post(url, data=data, headers=headers)
+						r = requests.post(url, data=data, headers=headers, timeout=20)
 						self.mqtt_publish(t["topic"] + "/response", '{ "status" : %s, "response" : %s, "data" : %s }' % (
 						r.status_code, r.text, data))
 						if not t.get("disable_popup", False):
@@ -140,7 +140,7 @@ class MQTTSubscribePlugin(octoprint.plugin.SettingsPlugin,
 																	 dict(topic=t["topic"], message=message,
 																		  command="Status code: %s" % r.status_code))
 					if t["type"] == "get":
-						r = requests.get(url, headers=headers)
+						r = requests.get(url, headers=headers, timeout=20)
 						self.mqtt_publish(t["topic"] + "/response",
 										  '{ "status" : %s, "response" : %s }' % (r.status_code, r.text))
 						if not t.get("disable_popup", False):
@@ -183,13 +183,13 @@ class MQTTSubscribePlugin(octoprint.plugin.SettingsPlugin,
 				repo="OctoPrint-MQTTSubscribe",
 				current=self._plugin_version,
 				stable_branch=dict(
-					name="Stable", branch="master", comittish=["master"]
+					name="Stable", branch="master", commitish=["master"]
 				),
 				prerelease_branches=[
 					dict(
 						name="Release Candidate",
 						branch="rc",
-						comittish=["rc", "master"],
+						commitish=["rc", "master"],
 					)
 				],
 
